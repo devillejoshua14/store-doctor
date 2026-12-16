@@ -1,0 +1,9 @@
+{
+  "bio": "Strength coach for women over 40. Lift heavy, feel strong.",
+  "headline": "Start lifting with a plan built for your body",
+  "products": [
+    { "title": "Strength Program", "description": "Twelve weeks of three full-body workouts a week, with video demos for every lift and progressions that adapt to how you feel that day.", "price": 59, "type": "course" },
+    { "title": "strength program ", "description": "The same twelve-week plan in a printable PDF with a log sheet for tracking weights, reps and how each session felt from week to week.", "price": 29, "type": "digital" },
+    { "title": "Monthly Coaching", "description": "Weekly form checks on your lift videos, a custom plan adjusted every month, and messaging access for questions between sessions.", "price": 120, "type": "membership" }
+  ]
+}

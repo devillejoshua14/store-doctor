@@ -1,0 +1,24 @@
+{
+  "bio": "Registered dietitian helping busy parents cook healthy weeknight dinners in 30 minutes or less. 8 years in clinical nutrition, mom of three.",
+  "headline": "Get dinner on the table in 30 minutes, without the takeout guilt",
+  "products": [
+    {
+      "title": "30-Minute Family Meal Plan",
+      "description": "Four weeks of dinners your kids will actually eat, with a printable grocery list for each week and swaps for picky eaters. Grab it and plan Sunday in 10 minutes.",
+      "price": 27,
+      "type": "digital"
+    },
+    {
+      "title": "Batch Cooking Bootcamp",
+      "description": "A 6-lesson video course that teaches you to prep five dinners in two hours. Includes freezer guides, container lists and a private Q&A thread. Enroll today.",
+      "price": 149,
+      "type": "course"
+    },
+    {
+      "title": "1:1 Nutrition Strategy Call",
+      "description": "A 45-minute call where we build a dinner plan around your family's schedule, budget and allergies. You leave with a two-week plan. Book your slot below.",
+      "price": 95,
+      "type": "coaching"
+    }
+  ]
+}

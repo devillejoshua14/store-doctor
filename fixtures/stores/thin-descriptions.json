@@ -1,0 +1,9 @@
+{
+  "bio": "Yoga teacher. Mobility, breathwork, calm.",
+  "headline": "Join my yoga community",
+  "products": [
+    { "title": "Morning Flow Series", "description": "10 videos.", "price": 19, "type": "course" },
+    { "title": "Breathwork Guide", "description": "PDF guide to breathing.", "price": 9, "type": "digital" },
+    { "title": "Private Session", "description": "   ", "price": 70, "type": "coaching" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "bio": "Spreadsheet nerd teaching small business owners to automate their admin.",
+  "headline": "Get your evenings back with templates that do the busywork",
+  "products": [
+    { "title": "Invoice Tracker", "description": "A spreadsheet that tracks every invoice, flags overdue payments and totals what clients owe you, updated the moment you log a payment.", "price": 15, "type": "digital" },
+    { "title": "Expense Sorter", "description": "Paste your bank export and this sheet sorts every expense into tax categories, so quarterly estimates take minutes instead of a weekend.", "price": 15, "type": "digital" },
+    { "title": "Client CRM Lite", "description": "A one-tab client tracker with follow-up dates, deal stages and a weekly view of who you need to email, built for solo service businesses.", "price": 19, "type": "digital" },
+    { "title": "Content Calendar", "description": "Plan a quarter of posts across platforms with status tracking, idea backlog and a monthly view you can share with a virtual assistant.", "price": 12, "type": "digital" },
+    { "title": "Pricing Calculator", "description": "Enter your hours, costs and target income and this sheet tells you the minimum rate to charge per project, with three pricing tiers.", "price": 12, "type": "digital" },
+    { "title": "Inventory Counter", "description": "Track stock across locations with low-stock alerts and reorder dates, sized for makers selling at markets and online at the same time.", "price": 19, "type": "digital" },
+    { "title": "Hiring Scorecard", "description": "Score candidates against the same criteria with weighted ratings and notes, so your first hire is a decision rather than a gut feeling.", "price": 9, "type": "digital" },
+    { "title": "Cash Flow Forecast", "description": "A twelve-month forecast that shows the lean months before they arrive, with scenarios for losing a client or raising your prices.", "price": 25, "type": "digital" },
+    { "title": "Automation Masterclass", "description": "Four hours of video lessons on formulas, lookups and simple scripts that connect these templates, plus a workbook for each module.", "price": 199, "type": "course" },
+    { "title": "Template Bundle Membership", "description": "Every template above plus new ones each month, updates when tax rules change, and a monthly live session where I answer your questions.", "price": 29, "type": "membership" }
+  ]
+}

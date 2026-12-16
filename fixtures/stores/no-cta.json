@@ -1,0 +1,8 @@
+{
+  "bio": "Photographer and editor. Twelve years shooting weddings across the Pacific Northwest.",
+  "headline": "Lightroom presets for warm, film-like wedding photos",
+  "products": [
+    { "title": "Golden Hour Preset Pack", "description": "Ten Lightroom presets tuned for outdoor ceremonies, with warm skin tones that stay natural and highlights that keep their detail in harsh sun.", "price": 35, "type": "digital" },
+    { "title": "Editing Workflow Course", "description": "Five video lessons on culling, batch editing and color matching across a full wedding gallery, cutting delivery time from weeks to days.", "price": 129, "type": "course" }
+  ]
+}

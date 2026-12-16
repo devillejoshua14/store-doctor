@@ -1,0 +1,24 @@
+{
+  "bio": "Freelance illustrator sharing the brushes and templates I use for client work.",
+  "headline": "Grab my free brushes and level up your digital art",
+  "products": [
+    {
+      "title": "Starter Brush Pack",
+      "description": "Twelve Procreate brushes for inking, shading and texture, tested on hundreds of client pieces. Download free and try them on your next sketch tonight.",
+      "price": 0,
+      "type": "digital"
+    },
+    {
+      "title": "Character Sheet Template",
+      "description": "A layered template for turnarounds, expressions and color callouts, ready for client pitches. Grab it free and keep every character consistent across pages.",
+      "price": 0,
+      "type": "digital"
+    },
+    {
+      "title": "Portfolio Review",
+      "description": "I review ten pieces from your portfolio on video and tell you which to cut, which to keep, and what clients in your niche are hiring for right now.",
+      "price": 60,
+      "type": "coaching"
+    }
+  ]
+}
