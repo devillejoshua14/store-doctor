@@ -11,7 +11,7 @@ Store Doctor v1: a free, unofficial Next.js tool where Stan creators paste their
 
 ## 1. Requirement ledger
 
-Status: **F1 done** (Phase 1, Dec 16, 2026). Everything else **Not started**.
+Status: **F1 done** (Phase 1), **F3 done** (Phase 2), both Dec 16, 2026. Everything else **Not started**.
 
 | ID | Pri | Acceptance criteria | Phase |
 |---|---|---|---|
@@ -86,6 +86,7 @@ Each phase ends in a demo and a check-in. No phase begins until the previous one
 - Run rules client-side on form submit to get instant results.
 - Edge cases: duplicate titles compared case- and whitespace-insensitively, and a store with zero issues.
 - **Demo:** submit a fixture and see rule issues instantly.
+- **Done Dec 16, 2026.** Categories: $0 → pricing, short description → clarity, no CTA → cta, too many products and duplicate titles → offer. An empty description is `high`, a short one `medium`. `ruleScores` = 100 per category minus 30/15/5 per high/medium/low issue (floor 0), overall = their mean. Rule issues carry no `suggestion`. The form shows a plain issue list until Phase 5.
 
 ### Phase 3–4 — LLM audit route (Days 3–4 · F4, F5)
 - `app/api/audit/route.ts`: body ≤32 KB → Zod parse (400 with issues) → rules → Anthropic call (`@anthropic-ai/sdk`, model `process.env.AUDIT_MODEL`, JSON schema from `z.toJSONSchema(AuditResult)`) → Zod validate → one retry → merge with rule issues → `AuditResult`.
