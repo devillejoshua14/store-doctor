@@ -65,6 +65,9 @@ export default function StoreForm() {
       return;
     }
     saveAudit({ input: result.data, result: out.result });
+    // cacheComponents keeps this page mounted while hidden, so reset before leaving or Back shows it stuck.
+    setBusy(false);
+    setStatus("");
     router.push("/results");
   }
 
