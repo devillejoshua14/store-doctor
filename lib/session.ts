@@ -21,18 +21,37 @@ export function parseSaved(raw: string | null): Saved | null {
 
 const listeners = new Set<() => void>();
 
+// Fallback when sessionStorage is blocked or full: results survive client navigation, not a refresh.
+let memory: string | null = null;
+
+function read(): string | null {
+  try {
+    return sessionStorage.getItem(KEY) ?? memory;
+  } catch {
+    return memory;
+  }
+}
+
 // useSyncExternalStore plumbing: sessionStorage fires no event in the tab that wrote it.
 export const savedStore = {
   subscribe(fn: () => void) {
     listeners.add(fn);
     return () => listeners.delete(fn);
   },
-  getSnapshot: () => sessionStorage.getItem(KEY),
+  getSnapshot: read,
   getServerSnapshot: () => undefined,
 };
 
 export function saveAudit(saved: Saved) {
-  sessionStorage.setItem(KEY, JSON.stringify(saved));
+  memory = JSON.stringify(saved);
+  try {
+    sessionStorage.setItem(KEY, memory);
+  } catch {
+    // Drop the older audit so read() falls through to memory instead of showing stale results.
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch {}
+  }
   listeners.forEach((fn) => fn());
 }
 
@@ -60,6 +79,10 @@ export async function requestAudit(input: StoreInput): Promise<AuditOutcome> {
     return { ok: false, message: `Too many audits. Try again in ${mins > 0 ? `${mins} minute(s)` : "a while"}.` };
   }
   if (res.status >= 500) return { ok: true, result: localDegraded(input) };
+  // Schema limits count characters, the server caps bytes, so non-Latin text can pass one and fail the other.
+  if (res.status === 413) {
+    return { ok: false, message: "Your store text is too long to check. Shorten the longest descriptions and try again." };
+  }
   if (!res.ok) return { ok: false, message: "We couldn't check that store. Reload the page and try again." };
   const parsed = AuditResult.safeParse(await res.json().catch(() => null));
   return { ok: true, result: parsed.success ? parsed.data : localDegraded(input) };
