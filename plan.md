@@ -11,7 +11,7 @@ Store Doctor v1: a free, unofficial Next.js tool where Stan creators paste their
 
 ## 1. Requirement ledger
 
-Status: **F1 done** (Phase 1), **F3 done** (Phase 2), both Dec 16, 2026. Everything else **Not started**.
+Status: **F1 done** (Phase 1), **F3 done** (Phase 2), both Dec 16, 2026. **F6 done** (Phase 5), Dec 17, 2026. Everything else **Not started**.
 
 | ID | Pri | Acceptance criteria | Phase |
 |---|---|---|---|
@@ -103,6 +103,7 @@ Each phase ends in a demo and a check-in. No phase begins until the previous one
 - Progress state during the fetch. Results are saved to `sessionStorage`, so a refresh doesn't re-audit. A direct visit with no data redirects to `/audit`.
 - Copy button (`navigator.clipboard`) with an aria-live confirmation. Degraded banner. AI-output disclaimer.
 - **Demo:** the end-to-end audit flow, with a refresh that keeps the results.
+- **Done Dec 17, 2026.** `lib/session.ts` holds the shared `requestAudit` (used by the form and the results page's retry), plus the sessionStorage read/write, validated with Zod so stale data redirects to `/audit`. A network error, a 5xx or an invalid response builds a degraded rule-only result in the browser (§2). A 429 shows a wait message on the form. The degraded banner has a "Try again" button that re-runs the saved input, so nobody has to retype their store. The results page reads storage with `useSyncExternalStore` (no hydration mismatch).
 
 ### Phase 6–7 — Calculator (Days 6–7 · F7, F8, F9)
 - `lib/calc.ts`: `project(input) → { revenue, net, low, expected, high }`, pure. `lib/calc.test.ts` covers the known values, the 0.5625×/1.5625× bounds, zero inputs and a negative net.
