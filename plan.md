@@ -11,7 +11,7 @@ Store Doctor v1: a free, unofficial Next.js tool where Stan creators paste their
 
 ## 1. Requirement ledger
 
-Status: **F1 done** (Phase 1, Dec 16, 2026). Everything else **Not started**.
+Status: **F1 done** (Phase 1), **F3 done** (Phase 2), both Dec 16, 2026. Everything else **Not started**.
 
 | ID | Pri | Acceptance criteria | Phase |
 |---|---|---|---|
@@ -75,7 +75,7 @@ Each phase ends in a demo and a check-in. No phase begins until the previous one
 - `fixtures/stores/*.json`: 5–6 hand-written stores covering a strong store, $0 prices, thin descriptions, 10 products, duplicate titles, and no CTA. **None copied from real Stan stores.**
 - `app/audit/page.tsx` + `components/StoreForm.tsx`: labelled inputs, add/remove products (1–10), Zod errors shown inline.
 - Edge cases: 0 products, 11 products, emoji/multibyte length, negative or NaN price, whitespace-only fields (`.trim()`).
-- **CI (DECISIONS §11):** `package.json` scripts `typecheck` (`tsc --noEmit`), `test` (`vitest run`), `check:stan` (`! grep -rniE 'stan\.(store|me)|stanwith|stan\.com' app lib components fixtures`). `.nvmrc` with the current Node LTS. `.github/workflows/ci.yml`: checkout → `setup-node` (`node-version-file: .nvmrc`, `cache: npm`) → `npm ci` → lint → typecheck → test → check:stan → build, on `pull_request` and push to `main`, with `concurrency` cancel-in-progress and a 10-minute timeout. Create a private GitHub repo, push, and protect `main` (require `CI / check` + a PR). From then on each day is one PR.
+- **CI (DECISIONS §11):** `package.json` scripts `typecheck` (`tsc --noEmit`), `test` (`vitest run`), `check:stan` (`! grep -rniE 'stan\.(store|me)|stanwith|stan\.com' app lib components fixtures`). `.nvmrc` with the current Node LTS. `.github/workflows/ci.yml`: checkout → `setup-node` (`node-version-file: .nvmrc`, `cache: npm`) → `npm ci` → lint → typecheck → test → check:stan → build, on `pull_request` and push to `main`, with `concurrency` cancel-in-progress and a 10-minute timeout. Create a public GitHub repo (DECISIONS §11), push, and protect `main` (require `CI / check` + a PR). From then on each day is one PR.
 - **Demo:** fill in the form, submit, and see the validated JSON in the console.
 - **Done Dec 16, 2026. Deviations:** Next 16.5 + Zod 4 + Vitest 5. `@types/node` bumped to ^24 (Vitest peer dep, matches `.nvmrc` 24). `typecheck` runs `next typegen` first, because `.next/types` is gitignored and CI starts clean. The template's dark-mode CSS was removed (it failed AA contrast) until the Phase 9 palette. Text caps count code points (an emoji = 1). Empty descriptions are allowed (the Phase 2 rule flags them), and titles are required. GitHub repo + branch protection still to do.
 
@@ -86,6 +86,7 @@ Each phase ends in a demo and a check-in. No phase begins until the previous one
 - Run rules client-side on form submit to get instant results.
 - Edge cases: duplicate titles compared case- and whitespace-insensitively, and a store with zero issues.
 - **Demo:** submit a fixture and see rule issues instantly.
+- **Done Dec 16, 2026.** Categories: $0 → pricing, short description → clarity, no CTA → cta, too many products and duplicate titles → offer. An empty description is `high`, a short one `medium`. `ruleScores` = 100 per category minus 30/15/5 per high/medium/low issue (floor 0), overall = their mean. Rule issues carry no `suggestion`. The form shows a plain issue list until Phase 5.
 
 ### Phase 3–4 — LLM audit route (Days 3–4 · F4, F5)
 - `app/api/audit/route.ts`: body ≤32 KB → Zod parse (400 with issues) → rules → Anthropic call (`@anthropic-ai/sdk`, model `process.env.AUDIT_MODEL`, JSON schema from `z.toJSONSchema(AuditResult)`) → Zod validate → one retry → merge with rule issues → `AuditResult`.

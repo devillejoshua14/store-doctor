@@ -99,7 +99,7 @@ These additions go beyond the PRD (ToS revision of Nov 25, 2025; re-read before 
 
 ## 11. CI/CD (added Dec 16, 2026)
 
-- **Repo on GitHub** (private). **CI = GitHub Actions**: one workflow (`.github/workflows/ci.yml`) runs on every PR and every push to `main`. It runs lint, typecheck, `vitest run`, the Stan-domain grep and `next build`, which are the same commands as plan.md §4.
+- **Repo on GitHub, public** (changed from private, Dec 16, 2026). A public repo doubles as the timestamped public record §9 (3e) relies on, and branch protection is free on public repos. Because anyone can read it: no secrets in the repo (`.env*` is gitignored), and fixtures stay hand-written, never real store text. **CI = GitHub Actions**: one workflow (`.github/workflows/ci.yml`) runs on every PR and every push to `main`. It runs lint, typecheck, `vitest run`, the Stan-domain grep and `next build`, which are the same commands as plan.md §4.
 - **CD = the Vercel Git integration.** Every PR gets a preview URL, and a merge to `main` deploys production. CI holds no Vercel tokens.
 - **Gate:** branch protection on `main` requires the CI check to pass and a PR before merging.
 - **No secrets in CI.** Tests never call Anthropic or Upstash, and `next build` passes with no env vars set, so env is read at request time.
