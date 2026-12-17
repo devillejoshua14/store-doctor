@@ -9,6 +9,10 @@ export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (origin !== new URL(req.url).origin) return Response.json({ error: "Forbidden" }, { status: 403 });
 
+  // Reject before buffering when the client declares the size; the check below covers bodies without it.
+  if (Number(req.headers.get("content-length")) > MAX_BODY) {
+    return Response.json({ error: "Body too large" }, { status: 413 });
+  }
   const body = await req.text();
   if (new TextEncoder().encode(body).length > MAX_BODY) {
     return Response.json({ error: "Body too large" }, { status: 413 });
