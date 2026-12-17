@@ -61,6 +61,13 @@ describe("cleanAiOutput", () => {
     expect(out.issues.map((i) => i.suggestion?.kind ?? null)).toEqual(["price", null, "bundle", null]);
   });
 
+  it("strips price suggestions that are $0 or unchanged", () => {
+    // strong: product 2 is $95
+    const price = (p: number) => issue({ suggestion: { kind: "price", productIndex: 2, price: p } });
+    const out = cleanAiOutput({ scores, issues: [price(0), price(95), price(79)] }, strong);
+    expect(out.issues.map((i) => i.suggestion?.kind ?? null)).toEqual([null, null, "price"]);
+  });
+
   it("strips bundles that cost no less than their parts or include free products", () => {
     const bundle = (productIndexes: number[], price: number, quote = "Batch Cooking Bootcamp") =>
       issue({ quote, suggestion: { kind: "bundle", productIndexes, price } });
