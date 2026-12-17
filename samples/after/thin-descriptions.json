@@ -1,0 +1,77 @@
+{
+  "ms": 8032,
+  "scores": {
+    "clarity": 45,
+    "pricing": 68,
+    "offer": 45,
+    "cta": 35,
+    "overall": 46
+  },
+  "issues": [
+    {
+      "source": "rule",
+      "category": "clarity",
+      "severity": "high",
+      "quote": "Private Session",
+      "reason": "The description is under 80 characters, so buyers can't tell what they get.",
+      "rewrite": "Describe \"Private Session\" in 2–3 sentences: who it's for, exactly what they get, and the result they can expect."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "high",
+      "quote": "Yoga teacher. Mobility, breathwork, calm.",
+      "reason": "The bio names topics but not who the teaching is for, so visitors can't tell whether this suits them.",
+      "rewrite": "Yoga teacher helping you build mobility, breathwork and calm. Made for [who it's for]."
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Join my yoga community",
+      "reason": "The headline names no outcome and no next step, so a visitor has little reason to click anything.",
+      "rewrite": "Join my yoga community for mobility, breathwork and calm. Start with the Morning Flow Series below."
+    },
+    {
+      "source": "rule",
+      "category": "clarity",
+      "severity": "medium",
+      "quote": "10 videos.",
+      "reason": "The description is under 80 characters, so buyers can't tell what they get.",
+      "rewrite": "Describe \"Morning Flow Series\" in 2–3 sentences: who it's for, exactly what they get, and the result they can expect."
+    },
+    {
+      "source": "rule",
+      "category": "clarity",
+      "severity": "medium",
+      "quote": "PDF guide to breathing.",
+      "reason": "The description is under 80 characters, so buyers can't tell what they get.",
+      "rewrite": "Describe \"Breathwork Guide\" in 2–3 sentences: who it's for, exactly what they get, and the result they can expect."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Morning Flow Series",
+      "reason": "The entry product gives no sense of value, and buyers who want both the flow and the breathing guide pay separately with no reason to combine them.",
+      "rewrite": "Morning Flow Series: 10 Mobility Videos",
+      "suggestion": {
+        "kind": "bundle",
+        "productIndexes": [
+          0,
+          1
+        ],
+        "price": 24
+      }
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Breathwork Guide",
+      "reason": "The title is generic and doesn't say what changes for the buyer, so it's hard to see why it's worth $9.",
+      "rewrite": "Breathwork Guide: Breathing Techniques for Calm"
+    }
+  ],
+  "degraded": false
+}

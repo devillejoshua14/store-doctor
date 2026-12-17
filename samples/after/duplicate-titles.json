@@ -1,0 +1,45 @@
+{
+  "ms": 7465,
+  "scores": {
+    "clarity": 70,
+    "pricing": 72,
+    "offer": 58,
+    "cta": 40,
+    "overall": 60
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Strength coach for women over 40. Lift heavy, feel strong.",
+      "reason": "The bio names the audience but gives no next step, so visitors who like it have nowhere obvious to go.",
+      "rewrite": "Strength coach for women over 40. Lift heavy, feel strong. Start with the Strength Program below or book [your call type] to get started."
+    },
+    {
+      "source": "rule",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "strength program",
+      "reason": "Two products share a title, so buyers can't tell them apart.",
+      "rewrite": "Rename one \"strength program\" so its title says what makes it different."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Twelve weeks of three full-body workouts a week, with video demos for every lift and progressions that adapt to how you feel that day.",
+      "reason": "The description lists contents but never states the result the buyer gets, so the value is harder to judge against the price.",
+      "rewrite": "Twelve weeks of three full-body workouts a week, with video demos for every lift and progressions that adapt to how you feel that day, so you can [result clients get]."
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "medium",
+      "quote": "Weekly form checks on your lift videos, a custom plan adjusted every month, and messaging access for questions between sessions.",
+      "reason": "The coaching description ends without telling visitors how to sign up, which leaves the highest-priced product without a clear action.",
+      "rewrite": "Weekly form checks on your lift videos, a custom plan adjusted every month, and messaging access for questions between sessions. Join Monthly Coaching today."
+    }
+  ],
+  "degraded": false
+}

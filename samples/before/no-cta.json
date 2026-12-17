@@ -1,0 +1,53 @@
+{
+  "ms": 5936,
+  "scores": {
+    "clarity": 78,
+    "pricing": 55,
+    "offer": 74,
+    "cta": 35,
+    "overall": 60
+  },
+  "issues": [
+    {
+      "source": "rule",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Lightroom presets for warm, film-like wedding photos",
+      "reason": "Nothing on the store tells visitors what to do next.",
+      "rewrite": "Open your headline or descriptions with an action verb, e.g. \"Get…\", \"Join…\" or \"Book…\"."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "high",
+      "quote": "Editing Workflow Course",
+      "reason": "The jump from a $35 preset pack to a $129 course has no middle option or bundle, so buyers who want both have no discounted path and many stop at the entry product.",
+      "rewrite": "Get the complete wedding editing toolkit: the Golden Hour Preset Pack and the Editing Workflow Course together for $139, a saving on buying them separately.",
+      "suggestion": {
+        "kind": "bundle",
+        "productIndexes": [
+          0,
+          1
+        ],
+        "price": 139
+      }
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "medium",
+      "quote": "Photographer and editor. Twelve years shooting weddings across the Pacific Northwest.",
+      "reason": "The bio describes the creator but never points visitors toward a product or next step.",
+      "rewrite": "Photographer and editor with twelve years shooting weddings across the Pacific Northwest. Start with the Golden Hour Preset Pack below, or browse the Editing Workflow Course."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Five video lessons on culling, batch editing and color matching across a full wedding gallery",
+      "reason": "The course lists topics but not the result a photographer gets, so its value is harder to judge against the price.",
+      "rewrite": "Five video lessons on culling, batch editing and color matching across a full wedding gallery, so you can deliver [number] weeks of editing in [number] days."
+    }
+  ],
+  "degraded": false
+}

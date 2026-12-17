@@ -1,0 +1,69 @@
+{
+  "ms": 3202,
+  "scores": {
+    "clarity": 68,
+    "pricing": 30,
+    "offer": 62,
+    "cta": 35,
+    "overall": 48
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Download free and try them on your next sketch tonight.",
+      "reason": "The call to action sits inside a product description rather than leading visitors to a clear next step, so buyers may not know where to go after downloading.",
+      "rewrite": "Download the free Starter Brush Pack now, then tell me about your next project and I will point you to the right next step."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Portfolio Review",
+      "reason": "The only paid product is a coaching session with no outcome beyond vague feedback, so its value is hard to judge against the free items.",
+      "rewrite": "Portfolio Review: I review ten pieces from your portfolio on video and tell you which to cut, which to keep, and what clients in your niche are hiring for right now."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Portfolio Review",
+      "reason": "A $60 coaching session is the only paid option, so there is no mid-priced entry point between free downloads and a high-touch review.",
+      "rewrite": "Ready to go further? Book a Portfolio Review and get personal video feedback on ten of your pieces.",
+      "suggestion": {
+        "kind": "bundle",
+        "productIndexes": [
+          0,
+          2
+        ],
+        "price": 55
+      }
+    },
+    {
+      "source": "rule",
+      "category": "pricing",
+      "severity": "low",
+      "quote": "Starter Brush Pack",
+      "reason": "A free product is fine as a lead magnet, but only if it leads to a paid one.",
+      "rewrite": "In the description of \"Starter Brush Pack\", point buyers to your paid product once they've used it."
+    },
+    {
+      "source": "rule",
+      "category": "pricing",
+      "severity": "low",
+      "quote": "Character Sheet Template",
+      "reason": "A free product is fine as a lead magnet, but only if it leads to a paid one.",
+      "rewrite": "In the description of \"Character Sheet Template\", point buyers to your paid product once they've used it."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "low",
+      "quote": "Grab my free brushes and level up your digital art",
+      "reason": "The headline promises a skill upgrade but does not say who the store is for beyond digital artists, weakening the hook for client-focused buyers.",
+      "rewrite": "Free brushes and templates from a working illustrator, for artists who want client-ready digital work."
+    }
+  ],
+  "degraded": false
+}

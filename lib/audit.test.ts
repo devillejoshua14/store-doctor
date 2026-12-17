@@ -60,6 +60,16 @@ describe("cleanAiOutput", () => {
     );
     expect(out.issues.map((i) => i.suggestion?.kind ?? null)).toEqual(["price", null, "bundle", null]);
   });
+
+  it("strips bundles that cost no less than their parts or include free products", () => {
+    const bundle = (productIndexes: number[], price: number, quote = "Batch Cooking Bootcamp") =>
+      issue({ quote, suggestion: { kind: "bundle", productIndexes, price } });
+    // strong: $27 + $149 = $176
+    expect(cleanAiOutput({ scores, issues: [bundle([0, 1], 176)] }, strong).issues[0].suggestion).toBeUndefined();
+    // zero-prices: product 0 is free, product 2 is $60
+    const free = cleanAiOutput({ scores, issues: [bundle([0, 2], 55, "Portfolio Review")] }, fixture("zero-prices"));
+    expect(free.issues[0].suggestion).toBeUndefined();
+  });
 });
 
 describe("audit", () => {

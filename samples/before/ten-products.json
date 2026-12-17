@@ -1,0 +1,77 @@
+{
+  "ms": 6814,
+  "scores": {
+    "clarity": 68,
+    "pricing": 58,
+    "offer": 62,
+    "cta": 30,
+    "overall": 55
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Get your evenings back with templates that do the busywork",
+      "reason": "The headline promises a result but never tells visitors to browse, buy or start with a specific product.",
+      "rewrite": "Get your evenings back. Start with the template that fixes your biggest admin headache: [pick a product below] for [your price]."
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Template Bundle Membership",
+      "reason": "Nothing on the page says how to buy or which product to pick first, so visitors with no clear next step often leave.",
+      "rewrite": "New here? Start with the Invoice Tracker for $15, then add the Membership for every template plus monthly updates and live Q&A."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "high",
+      "quote": "Automation Masterclass",
+      "reason": "At $199 it is the only high-ticket entry point with no bridge from the $9 to $29 products, so buyers have no step up to it.",
+      "rewrite": "Ready to go further? The Automation Masterclass teaches formulas, lookups and simple scripts that connect these templates: [number] hours of video lessons with a workbook for each module."
+    },
+    {
+      "source": "rule",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Hiring Scorecard",
+      "reason": "10 products split attention; more than 6 makes choosing harder.",
+      "rewrite": "Feature your best 6 or fewer, and bundle or retire the rest."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Cash Flow Forecast",
+      "reason": "At $25 it is priced above several overlapping spreadsheet products without the outcome being stated, so its value looks unclear.",
+      "rewrite": "See the lean months before they arrive. The Cash Flow Forecast gives you a twelve-month view plus scenarios for losing a client or raising your prices."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "medium",
+      "quote": "Spreadsheet nerd teaching small business owners to automate their admin.",
+      "reason": "The bio does not say what kind of businesses or what admin tasks, so visitors may not see themselves in it.",
+      "rewrite": "I help [type of small business owner] automate invoicing, expenses and client follow-ups with simple spreadsheet templates."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Pricing Calculator",
+      "reason": "At $12 it sits below the $15 templates even though it solves a higher-value problem, which undercuts its perceived worth.",
+      "rewrite": "Price every project with confidence. The Pricing Calculator shows the minimum rate to charge, with three pricing tiers."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "low",
+      "quote": "Content Calendar",
+      "reason": "The description lists features but not the outcome, so the benefit against other planning tools is unclear.",
+      "rewrite": "Plan a full quarter of posts in one place, with status tracking, an idea backlog and a monthly view you can share with your virtual assistant."
+    }
+  ],
+  "degraded": false
+}
