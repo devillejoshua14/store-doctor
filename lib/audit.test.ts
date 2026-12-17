@@ -60,6 +60,23 @@ describe("cleanAiOutput", () => {
     );
     expect(out.issues.map((i) => i.suggestion?.kind ?? null)).toEqual(["price", null, "bundle", null]);
   });
+
+  it("strips price suggestions that are $0 or unchanged", () => {
+    // strong: product 2 is $95
+    const price = (p: number) => issue({ suggestion: { kind: "price", productIndex: 2, price: p } });
+    const out = cleanAiOutput({ scores, issues: [price(0), price(95), price(79)] }, strong);
+    expect(out.issues.map((i) => i.suggestion?.kind ?? null)).toEqual([null, null, "price"]);
+  });
+
+  it("strips bundles that cost no less than their parts or include free products", () => {
+    const bundle = (productIndexes: number[], price: number, quote = "Batch Cooking Bootcamp") =>
+      issue({ quote, suggestion: { kind: "bundle", productIndexes, price } });
+    // strong: $27 + $149 = $176
+    expect(cleanAiOutput({ scores, issues: [bundle([0, 1], 176)] }, strong).issues[0].suggestion).toBeUndefined();
+    // zero-prices: product 0 is free, product 2 is $60
+    const free = cleanAiOutput({ scores, issues: [bundle([0, 2], 55, "Portfolio Review")] }, fixture("zero-prices"));
+    expect(free.issues[0].suggestion).toBeUndefined();
+  });
 });
 
 describe("audit", () => {
@@ -86,6 +103,17 @@ describe("audit", () => {
     expect(await audit(strong, fakeClient(new Error("a"), new Error("b")).client, "m")).toEqual(degraded);
     expect(await audit(strong, fakeClient({ stop_reason: "refusal", parsed_output: null }, new Error("b")).client, "m")).toEqual(degraded);
     expect(await audit(strong, null, "m")).toEqual(degraded);
+  });
+
+  it("retries a 5xx or 429 but not a 4xx client error", async () => {
+    const httpError = (status: number) => Object.assign(new Error("http"), { status });
+    for (const status of [500, 529, 429]) {
+      const { client } = fakeClient(httpError(status), ok({ scores, issues: [] }));
+      expect((await audit(strong, client, "m")).degraded).toBe(false);
+    }
+    const { client, parse } = fakeClient(httpError(401), ok({ scores, issues: [] }));
+    expect((await audit(strong, client, "m")).degraded).toBe(true);
+    expect(parse).toHaveBeenCalledTimes(1);
   });
 
   it("skips the retry when under 5s of budget is left", async () => {

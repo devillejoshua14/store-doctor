@@ -1,0 +1,45 @@
+{
+  "ms": 6159,
+  "scores": {
+    "clarity": 82,
+    "pricing": 72,
+    "offer": 80,
+    "cta": 48,
+    "overall": 70
+  },
+  "issues": [
+    {
+      "source": "rule",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Lightroom presets for warm, film-like wedding photos",
+      "reason": "Nothing on the store tells visitors what to do next.",
+      "rewrite": "Open your headline or descriptions with an action verb, e.g. \"Get…\", \"Join…\" or \"Book…\"."
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Ten Lightroom presets tuned for outdoor ceremonies, with warm skin tones that stay natural and highlights that keep their detail in harsh sun.",
+      "reason": "The product description describes the preset pack but never tells a visitor to buy it, so interested photographers have no clear next step.",
+      "rewrite": "Ten Lightroom presets tuned for outdoor ceremonies, with warm skin tones that stay natural and highlights that keep their detail in harsh sun. Add them to your cart today."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Five video lessons on culling, batch editing and color matching across a full wedding gallery, cutting delivery time from weeks to days.",
+      "reason": "The $129 course is the store's highest price with no bundle or lower-cost path alongside the $35 preset pack, so buyers hesitate at the jump.",
+      "rewrite": "Five video lessons on culling, batch editing and color matching across a full wedding gallery, cutting delivery time from weeks to days. Get it bundled with the Golden Hour Preset Pack for less.",
+      "suggestion": {
+        "kind": "bundle",
+        "productIndexes": [
+          0,
+          1
+        ],
+        "price": 139
+      }
+    }
+  ],
+  "degraded": false
+}

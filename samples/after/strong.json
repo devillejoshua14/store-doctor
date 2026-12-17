@@ -1,0 +1,21 @@
+{
+  "ms": 8203,
+  "scores": {
+    "clarity": 88,
+    "pricing": 74,
+    "offer": 82,
+    "cta": 72,
+    "overall": 80
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "medium",
+      "quote": "Registered dietitian helping busy parents cook healthy weeknight dinners in 30 minutes or less. 8 years in clinical nutrition, mom of three.",
+      "reason": "The bio tells visitors who you are but never points them to a product, so people who arrive here have no obvious next step.",
+      "rewrite": "Registered dietitian helping busy parents cook healthy weeknight dinners in 30 minutes or less. 8 years in clinical nutrition, mom of three. Start with the 30-Minute Family Meal Plan below."
+    }
+  ],
+  "degraded": false
+}

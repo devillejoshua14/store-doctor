@@ -1,0 +1,61 @@
+{
+  "ms": 4148,
+  "scores": {
+    "clarity": 82,
+    "pricing": 68,
+    "offer": 78,
+    "cta": 60,
+    "overall": 72
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "medium",
+      "quote": "Enroll today.",
+      "reason": "A generic enroll prompt with no urgency or next step for the course gives hesitant parents no clear reason to act now.",
+      "rewrite": "Start your first batch prep session this weekend. Join the Batch Cooking Bootcamp and get your freezer stocked in two hours."
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "medium",
+      "quote": "Book your slot below.",
+      "reason": "The call's booking step points to a location that is not clearly present, so visitors may not know how to proceed.",
+      "rewrite": "Book your 45-minute Nutrition Strategy Call and leave with a two-week dinner plan built around your family."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Batch Cooking Bootcamp",
+      "reason": "At $149 with no bundle or intermediate offer, the jump from $27 to $149 is steep and leaves no middle option for buyers.",
+      "rewrite": "Start with the 30-Minute Family Meal Plan, then add the Batch Cooking Bootcamp to prep five dinners in two hours.",
+      "suggestion": {
+        "kind": "bundle",
+        "productIndexes": [
+          0,
+          1
+        ],
+        "price": 160
+      }
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "low",
+      "quote": "Grab it and plan Sunday in 10 minutes.",
+      "reason": "The promised 10-minute planning time is a specific claim the creator may not be able to back up, which can weaken trust.",
+      "rewrite": "Grab the four-week plan and map out your Sunday dinners with a printable grocery list for each week."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "low",
+      "quote": "Get dinner on the table in 30 minutes, without the takeout guilt",
+      "reason": "The headline is clear, but it does not name the audience, so visitors may not immediately see that it is for busy parents.",
+      "rewrite": "Busy parents: get healthy dinner on the table in 30 minutes, without the takeout guilt."
+    }
+  ],
+  "degraded": false
+}

@@ -87,9 +87,12 @@ export function runRules(input: StoreInput): Issue[] {
 
 const PENALTY = { high: 30, medium: 15, low: 5 } as const;
 
-// Scores for the degraded path (DECISIONS §2): 100 per category minus a penalty per issue.
+// Rules see only a few problems, so passing them proves "solid", not "great": 85+ needs the AI critique.
+const RULE_CEILING = 70;
+
+// Scores for the degraded path (DECISIONS §2): RULE_CEILING per category minus a penalty per issue.
 export function ruleScores(issues: Issue[]): AuditResult["scores"] {
-  const s = { clarity: 100, pricing: 100, offer: 100, cta: 100 };
+  const s = { clarity: RULE_CEILING, pricing: RULE_CEILING, offer: RULE_CEILING, cta: RULE_CEILING };
   for (const i of issues) s[i.category] = Math.max(0, s[i.category] - PENALTY[i.severity]);
   const overall = Math.round((s.clarity + s.pricing + s.offer + s.cta) / 4);
   return { ...s, overall };

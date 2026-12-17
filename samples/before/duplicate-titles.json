@@ -1,0 +1,61 @@
+{
+  "ms": 7546,
+  "scores": {
+    "clarity": 70,
+    "pricing": 75,
+    "offer": 70,
+    "cta": 35,
+    "overall": 62
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Lift heavy, feel strong.",
+      "reason": "Nothing tells visitors what to do next, so interested readers have no clear path to buying.",
+      "rewrite": "Lift heavy, feel strong. Choose your plan below and start this week."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "high",
+      "quote": "Start lifting with a plan built for your body",
+      "reason": "The headline never names the audience, so visitors arriving from the headline can't tell it's for women over 40.",
+      "rewrite": "Strength training for women over 40, with a plan built for your body"
+    },
+    {
+      "source": "rule",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "strength program",
+      "reason": "Two products share a title, so buyers can't tell them apart.",
+      "rewrite": "Rename one \"strength program\" so its title says what makes it different."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "The same twelve-week plan in a printable PDF",
+      "reason": "The PDF overlaps heavily with the course, so buyers may not see why they would pay more for the video version.",
+      "rewrite": "The twelve-week plan as a printable PDF, with a log sheet for weights, reps and how each session felt. For a version with video demos, choose the Strength Program."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Monthly Coaching",
+      "reason": "The jump from the $59 course to $120 per month has no middle option, which can stop budget-conscious buyers from taking the next step.",
+      "rewrite": "Monthly Coaching: weekly form checks, a custom plan adjusted every month, and messaging access between sessions. Want to start smaller? The Strength Program is a good first step."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "low",
+      "quote": "Strength coach for women over 40.",
+      "reason": "The bio states the audience but does not say what the creator's background is, which weakens trust for a first-time visitor.",
+      "rewrite": "Strength coach for women over 40. [your credentials or years of coaching]. Lift heavy, feel strong."
+    }
+  ],
+  "degraded": false
+}

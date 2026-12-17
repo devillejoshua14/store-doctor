@@ -66,13 +66,13 @@ describe("runRules", () => {
 });
 
 describe("ruleScores", () => {
-  it("is 100 across the board with no issues", () =>
-    expect(ruleScores([])).toEqual({ clarity: 100, pricing: 100, offer: 100, cta: 100, overall: 100 }));
+  it("caps a clean store at 70: rules can't prove it is great", () =>
+    expect(ruleScores([])).toEqual({ clarity: 70, pricing: 70, offer: 70, cta: 70, overall: 70 }));
 
   it("penalises by severity, floors at 0 and averages overall", () => {
     const issue = (category: Issue["category"], severity: Issue["severity"]): Issue =>
       ({ source: "rule", category, severity, quote: "", reason: "", rewrite: "" });
     const s = ruleScores([...Array(4).fill(issue("clarity", "high")), issue("cta", "high"), issue("pricing", "medium"), issue("offer", "low")]);
-    expect(s).toEqual({ clarity: 0, pricing: 85, offer: 95, cta: 70, overall: 63 });
+    expect(s).toEqual({ clarity: 0, pricing: 55, offer: 65, cta: 40, overall: 40 });
   });
 });

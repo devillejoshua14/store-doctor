@@ -1,0 +1,45 @@
+{
+  "ms": 8707,
+  "scores": {
+    "clarity": 72,
+    "pricing": 74,
+    "offer": 70,
+    "cta": 45,
+    "overall": 66
+  },
+  "issues": [
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Spreadsheet nerd teaching small business owners to automate their admin.",
+      "reason": "Nothing in the bio tells a visitor what to do next, so interested visitors have to find the products on their own.",
+      "rewrite": "Spreadsheet nerd teaching small business owners to automate their admin. Start with a template below and get your evenings back."
+    },
+    {
+      "source": "rule",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Hiring Scorecard",
+      "reason": "10 products split attention; more than 6 makes choosing harder.",
+      "rewrite": "Feature your best 6 or fewer, and bundle or retire the rest."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "medium",
+      "quote": "Get your evenings back with templates that do the busywork",
+      "reason": "The headline promises a benefit but does not say which business owners the templates are for or what they automate.",
+      "rewrite": "Spreadsheet templates that automate your small business admin, so you get your evenings back"
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Four hours of video lessons on formulas, lookups and simple scripts that connect these templates, plus a workbook for each module.",
+      "reason": "At $199 the course lists contents but never states the outcome a buyer gets, which makes the high price hard to justify.",
+      "rewrite": "Four hours of video lessons on formulas, lookups and simple scripts that connect these templates, plus a workbook for each module, so you can [result clients get]."
+    }
+  ],
+  "degraded": false
+}

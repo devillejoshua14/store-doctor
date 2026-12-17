@@ -12,6 +12,7 @@ Dec 16, 2026. System design for v1, settled before day 1. Each item records what
 
 - There's no shared business state, so there's nothing that needs strong consistency. The app favors **availability**.
 - **LLM failure** (outage, >15s total budget across both attempts — the retry only runs if time remains (added Dec 16, 2026) — or invalid JSON after one retry) → return the rule-check results with a rule-based score and `degraded: true`. The UI shows "AI critique unavailable, try again." Creators always get something useful.
+- **Rule-only scores start at 70 per category, not 100** (added Dec 17, 2026). Rules catch only a few problems, so passing them shows a store is solid but not that it's great. Starting at 100 let a degraded audit outscore the real one (93 vs 70 on the no-CTA fixture). Scores of 85+ need the AI critique.
 - **Redis failure** → **fail open** (skip the rate limit). The provider-side budget limit is the backstop. Counters are eventually consistent, and an occasional over-count is acceptable.
 
 ## 3. Data model (all ephemeral, Zod schemas in `lib/schema.ts`)

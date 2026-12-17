@@ -1,0 +1,85 @@
+{
+  "ms": 4106,
+  "scores": {
+    "clarity": 42,
+    "pricing": 55,
+    "offer": 38,
+    "cta": 20,
+    "overall": 38
+  },
+  "issues": [
+    {
+      "source": "rule",
+      "category": "clarity",
+      "severity": "high",
+      "quote": "Private Session",
+      "reason": "The description is under 80 characters, so buyers can't tell what they get.",
+      "rewrite": "Describe \"Private Session\" in 2–3 sentences: who it's for, exactly what they get, and the result they can expect."
+    },
+    {
+      "source": "ai",
+      "category": "cta",
+      "severity": "high",
+      "quote": "Join my yoga community",
+      "reason": "The headline names a community but never says what to click or buy, so visitors have no clear next step.",
+      "rewrite": "Start your calm, mobile practice today. Pick a program below and begin with [your first lesson or offer]."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "high",
+      "quote": "Morning Flow Series",
+      "reason": "The product title promises a series without saying who it helps or what result it gives, so it reads as generic.",
+      "rewrite": "Morning Flow Series: a [number]-video routine to wake up your body with gentle mobility in [minutes] minutes a day."
+    },
+    {
+      "source": "ai",
+      "category": "clarity",
+      "severity": "high",
+      "quote": "Yoga teacher. Mobility, breathwork, calm.",
+      "reason": "The bio lists topics but not who the teacher serves or what changes for them, so visitors can't tell if this is for them.",
+      "rewrite": "I'm [your name], a yoga teacher helping [who you help] move better and feel calmer with mobility and breathwork."
+    },
+    {
+      "source": "rule",
+      "category": "clarity",
+      "severity": "medium",
+      "quote": "10 videos.",
+      "reason": "The description is under 80 characters, so buyers can't tell what they get.",
+      "rewrite": "Describe \"Morning Flow Series\" in 2–3 sentences: who it's for, exactly what they get, and the result they can expect."
+    },
+    {
+      "source": "rule",
+      "category": "clarity",
+      "severity": "medium",
+      "quote": "PDF guide to breathing.",
+      "reason": "The description is under 80 characters, so buyers can't tell what they get.",
+      "rewrite": "Describe \"Breathwork Guide\" in 2–3 sentences: who it's for, exactly what they get, and the result they can expect."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Private Session",
+      "reason": "A $70 one-on-one session has no stated length or outcome, so buyers can't judge whether it's worth the price.",
+      "rewrite": "Private Session: a one-on-one call with [your name] to build your own practice. Includes [what's included] for [duration] minutes."
+    },
+    {
+      "source": "ai",
+      "category": "offer",
+      "severity": "medium",
+      "quote": "Breathwork Guide",
+      "reason": "A $9 PDF is a low-friction entry point, but its page doesn't explain the benefit beyond the word breathing.",
+      "rewrite": "Breathwork Guide: a simple PDF to help you breathe more deeply and settle your nervous system in [number] minutes."
+    },
+    {
+      "source": "ai",
+      "category": "pricing",
+      "severity": "medium",
+      "quote": "Morning Flow Series",
+      "reason": "With the $9 guide and $70 session, there is no mid-priced step or bundle to move buyers up the ladder.",
+      "rewrite": "Start with the Breathwork Guide, then add the Morning Flow Series for a complete calm routine."
+    }
+  ],
+  "degraded": false
+}
