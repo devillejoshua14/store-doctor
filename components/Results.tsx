@@ -23,12 +23,15 @@ export default function Results() {
   const { input, result } = saved;
 
   async function retry() {
+    if (retrying) return;
     setRetrying(true);
     setRetryMsg("Running the AI critique again…");
     const out = await requestAudit(input);
     setRetrying(false);
     if (!out.ok) return setRetryMsg(out.message);
     saveAudit({ input, result: out.result });
+    // Success removes the banner and its focused button, so hand focus to the scores instead of the page top.
+    if (!out.result.degraded) document.getElementById("score-heading")?.focus();
     setRetryMsg(out.result.degraded ? "The AI critique is still unavailable. Try again later." : "AI critique loaded.");
   }
 
@@ -41,8 +44,9 @@ export default function Results() {
           <button
             type="button"
             onClick={retry}
-            disabled={retrying}
-            className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+            // aria-disabled, not disabled: a disabled button loses focus while the retry runs.
+            aria-disabled={retrying}
+            className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white aria-disabled:opacity-60"
           >
             {retrying ? "Retrying…" : "Try again"}
           </button>

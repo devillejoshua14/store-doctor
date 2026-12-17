@@ -5,7 +5,7 @@ const labels = { clarity: "Clarity", pricing: "Pricing", offer: "Offer", cta: "C
 export default function ScoreCard({ scores }: { scores: AuditResult["scores"] }) {
   return (
     <section aria-labelledby="score-heading" className="rounded-lg border border-neutral-300 p-6">
-      <h2 id="score-heading" className="text-lg font-semibold">
+      <h2 id="score-heading" tabIndex={-1} className="text-lg font-semibold focus:outline-none">
         Overall score
       </h2>
       <p className="mb-6 text-5xl font-bold">
