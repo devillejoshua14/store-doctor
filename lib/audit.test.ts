@@ -98,6 +98,17 @@ describe("audit", () => {
     expect(await audit(strong, null, "m")).toEqual(degraded);
   });
 
+  it("retries a 5xx or 429 but not a 4xx client error", async () => {
+    const httpError = (status: number) => Object.assign(new Error("http"), { status });
+    for (const status of [500, 529, 429]) {
+      const { client } = fakeClient(httpError(status), ok({ scores, issues: [] }));
+      expect((await audit(strong, client, "m")).degraded).toBe(false);
+    }
+    const { client, parse } = fakeClient(httpError(401), ok({ scores, issues: [] }));
+    expect((await audit(strong, client, "m")).degraded).toBe(true);
+    expect(parse).toHaveBeenCalledTimes(1);
+  });
+
   it("skips the retry when under 5s of budget is left", async () => {
     const { client, parse } = fakeClient(new Error("a"), ok({ scores, issues: [] }));
     expect((await audit(strong, client, "m", 4_000)).degraded).toBe(true);

@@ -76,6 +76,12 @@ export function cleanAiOutput(out: AiOutput, input: StoreInput): Pick<AuditResul
   };
 }
 
+/** Client errors (bad key, bad request) fail the same way twice; timeouts, rate limits, 5xx and bad output may not. */
+function retryable(err: unknown): boolean {
+  const status = (err as { status?: unknown } | null)?.status;
+  return typeof status !== "number" || status >= 500 || [408, 409, 429].includes(status);
+}
+
 const SEVERITY = { high: 0, medium: 1, low: 2 } as const;
 
 type Client = Pick<Anthropic, "messages">;
@@ -122,7 +128,7 @@ export async function audit(
         return { scores: ai.scores, issues, degraded: false };
       } catch (err) {
         console.error("audit attempt failed:", err instanceof Error ? err.name : typeof err); // type only, never the body
-        if (controller.signal.aborted) break;
+        if (controller.signal.aborted || !retryable(err)) break;
       }
     }
   } finally {
