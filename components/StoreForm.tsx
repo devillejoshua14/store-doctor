@@ -1,14 +1,13 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { runRules } from "@/lib/rules";
-import { type Issue, ProductType, StoreInput } from "@/lib/schema";
+import { ProductType, StoreInput } from "@/lib/schema";
+import { requestAudit, saveAudit } from "@/lib/session";
 
 type ProductDraft = { title: string; description: string; price: string; type: ProductType };
 
 const emptyProduct = (): ProductDraft => ({ title: "", description: "", price: "", type: "digital" });
-
-const rank = { high: 0, medium: 1, low: 2 };
 
 const field =
   "w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-neutral-900 focus:outline-2 focus:outline-offset-1 focus:outline-blue-700 aria-invalid:border-red-700";
@@ -22,12 +21,13 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
 }
 
 export default function StoreForm() {
+  const router = useRouter();
   const [bio, setBio] = useState("");
   const [headline, setHeadline] = useState("");
   const [products, setProducts] = useState<ProductDraft[]>([emptyProduct()]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
-  const [issues, setIssues] = useState<Issue[]>([]);
+  const [busy, setBusy] = useState(false);
 
   const setProduct = (i: number, patch: Partial<ProductDraft>) =>
     setProducts((ps) => ps.map((p, j) => (j === i ? { ...p, ...patch } : p)));
@@ -39,8 +39,9 @@ export default function StoreForm() {
     "aria-describedby": errors[path] ? `${path}-error` : undefined,
   });
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     const result = StoreInput.safeParse({
       bio,
       headline,
@@ -52,17 +53,23 @@ export default function StoreForm() {
       for (const issue of result.error.issues) next[issue.path.join(".")] ??= issue.message;
       setErrors(next);
       setStatus(`Fix ${Object.keys(next).length} field(s) to continue.`);
-      setIssues([]);
       return;
     }
     setErrors({});
-    const found = runRules(result.data).sort((x, y) => rank[x.severity] - rank[y.severity]);
-    setIssues(found);
-    setStatus(found.length ? `Found ${found.length} issue(s).` : "No issues found by the quick checks.");
+    setBusy(true);
+    setStatus("Auditing your store. This can take up to 15 seconds.");
+    const out = await requestAudit(result.data);
+    if (!out.ok) {
+      setBusy(false);
+      setStatus(out.message);
+      return;
+    }
+    saveAudit({ input: result.data, result: out.result });
+    router.push("/results");
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
+    <form onSubmit={onSubmit} noValidate aria-busy={busy} className="flex flex-col gap-6">
       <div>
         <label htmlFor="headline" className="mb-1 block font-medium">
           Headline
@@ -140,29 +147,12 @@ export default function StoreForm() {
         )}
       </fieldset>
 
-      <button type="submit" className="self-start rounded-md bg-neutral-900 px-5 py-2.5 font-medium text-white">
-        Check my store
+      <button type="submit" disabled={busy} className="self-start rounded-md bg-neutral-900 px-5 py-2.5 font-medium text-white disabled:opacity-60">
+        {busy ? "Auditing…" : "Check my store"}
       </button>
       <p role="status" aria-live="polite" className="text-sm">
         {status}
       </p>
-      {/* shortcut: plain list until the Phase 5 results page replaces it */}
-      {issues.length > 0 && (
-        <ul className="flex flex-col gap-3">
-          {issues.map((issue, i) => (
-            <li key={i} className="rounded-lg border border-neutral-300 p-4 text-sm">
-              <p className="font-medium">
-                {issue.severity} · {issue.category}
-              </p>
-              <blockquote className="my-1 border-l-2 border-neutral-400 pl-2 text-neutral-700">{issue.quote}</blockquote>
-              <p>{issue.reason}</p>
-              <p className="mt-1">
-                <span className="font-medium">Try:</span> {issue.rewrite}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
     </form>
   );
 }
