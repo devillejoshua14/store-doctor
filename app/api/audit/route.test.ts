@@ -26,6 +26,17 @@ describe("POST /api/audit guards", () => {
     expect(req.bodyUsed).toBe(false);
   });
 
+  it("400 on a non-numeric Content-Length before reading the body", async () => {
+    const req = new Request(URL_, {
+      method: "POST",
+      body: "{}",
+      headers: { origin: "http://localhost:3000", "content-length": "40000, 40000" },
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    expect(req.bodyUsed).toBe(false);
+  });
+
   it("400 on malformed JSON", async () => {
     const res = await post("{not json");
     expect(res.status).toBe(400);
