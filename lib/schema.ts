@@ -52,15 +52,16 @@ export const AuditResult = z.object({
   degraded: z.boolean(),
 });
 
-const pct = z.number().min(0).max(100);
+const nonNeg = z.number({ error: "Enter a number" }).min(0, "Can't be negative");
+const pct = nonNeg.max(100, "Must be 100% or less");
 
 // Browser only (DECISIONS §3).
 export const CalcInput = z.object({
-  followers: z.number().min(0),
+  followers: nonNeg,
   ctrPct: pct,
   conversionPct: pct,
-  price: z.number().min(0),
-  planCost: z.number().min(0),
+  price: nonNeg,
+  planCost: nonNeg,
 });
 
 export type ProductType = z.infer<typeof ProductType>;
