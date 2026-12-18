@@ -11,7 +11,7 @@ Store Doctor v1: a free, unofficial Next.js tool where Stan creators paste their
 
 ## 1. Requirement ledger
 
-Status: **F1 done** (Phase 1), **F3 done** (Phase 2), both Dec 16, 2026. **F6 done** (Phase 5), Dec 17, 2026. Everything else **Not started**.
+Status: **F1 done** (Phase 1), **F3 done** (Phase 2), both Dec 16, 2026. **F6 done** (Phase 5), Dec 17, 2026. **F7, F8 done** (Day 6), Dec 18, 2026. Everything else **Not started**.
 
 | ID | Pri | Acceptance criteria | Phase |
 |---|---|---|---|
@@ -110,6 +110,7 @@ Each phase ends in a demo and a check-in. No phase begins until the previous one
 - `app/calculator/page.tsx` + `components/Calculator.tsx`: number inputs with sliders (P1), the formula shown, and the "estimate" label.
 - Edge cases: percentages over 100, empty fields, very large followers counts (format with `Intl.NumberFormat`).
 - **Demo:** change inputs and watch the scenarios update.
+- **Day 6 done Dec 18, 2026 (F7, F8).** `project()` returns `{ low, expected, high }`, each `{ revenue, net }`, instead of the flat shape above. Scaled rates are capped at 100% (a 90% CTR × 1.25 stays 100%). Estimates update live as you type, with no submit. An empty field shows a "fill in all five" prompt, not an error. Figures are labelled monthly. **Day 7 left:** sliders (F9).
 
 ### Phase 8 — Audit → calculator link (Day 8 · F10)
 - The calculator's `price` defaults to the highest-priced product. A price or bundle suggestion replaces it (Q6).
