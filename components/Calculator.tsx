@@ -66,10 +66,14 @@ export default function Calculator() {
         ))}
       </form>
 
-      <section aria-labelledby="estimates" aria-live="polite">
+      <section aria-labelledby="estimates">
         <h2 id="estimates" className="mb-3 text-xl font-semibold">
           Estimated monthly net
         </h2>
+        {/* One short line, not the whole card list, so screen readers aren't flooded on every keystroke. */}
+        <p className="sr-only" aria-live="polite">
+          {p ? `Expected monthly net (estimate): ${usd.format(p.expected.net)}` : ""}
+        </p>
         {p ? (
           <ul className="grid gap-3 sm:grid-cols-3">
             {(["low", "expected", "high"] as const).map((k) => (
