@@ -6,12 +6,13 @@ import { CalcInput } from "@/lib/schema";
 
 type Key = keyof CalcInput;
 
-const FIELDS: { key: Key; label: string; hint: string; step: string }[] = [
-  { key: "followers", label: "Followers", hint: "Across the platforms where your store link lives", step: "1" },
-  { key: "ctrPct", label: "Link click-through (%)", hint: "Share of followers who click your store link in a month", step: "0.1" },
-  { key: "conversionPct", label: "Conversion (%)", hint: "Share of store visitors who buy", step: "0.1" },
-  { key: "price", label: "Offer price (USD)", hint: "Your main offer", step: "0.01" },
-  { key: "planCost", label: "Plan cost (USD / month)", hint: "What your store platform charges you", step: "0.01" },
+// sliderMax covers the typical range only; the number box takes anything the schema allows.
+const FIELDS: { key: Key; label: string; hint: string; step: string; sliderMax: number; sliderStep: number }[] = [
+  { key: "followers", label: "Followers", hint: "Across the platforms where your store link lives", step: "1", sliderMax: 100_000, sliderStep: 100 },
+  { key: "ctrPct", label: "Link click-through (%)", hint: "Share of followers who click your store link in a month", step: "0.1", sliderMax: 20, sliderStep: 0.1 },
+  { key: "conversionPct", label: "Conversion (%)", hint: "Share of store visitors who buy", step: "0.1", sliderMax: 20, sliderStep: 0.1 },
+  { key: "price", label: "Offer price (USD)", hint: "Your main offer", step: "0.01", sliderMax: 500, sliderStep: 1 },
+  { key: "planCost", label: "Plan cost (USD / month)", hint: "What your store platform charges you", step: "0.01", sliderMax: 100, sliderStep: 1 },
 ];
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -36,9 +37,9 @@ export default function Calculator() {
   return (
     <div className="flex flex-col gap-8">
       <form onSubmit={(e) => e.preventDefault()} noValidate className="grid gap-4 sm:grid-cols-2">
-        {FIELDS.map(({ key, label, hint, step }) => (
+        {FIELDS.map(({ key, label, hint, step, sliderMax, sliderStep }) => (
           <div key={key}>
-            <label htmlFor={key} className="mb-1 block font-medium">
+            <label id={`${key}-label`} htmlFor={key} className="mb-1 block font-medium">
               {label}
             </label>
             <input
@@ -52,6 +53,18 @@ export default function Calculator() {
               value={draft[key]}
               aria-invalid={errors[key] ? true : undefined}
               aria-describedby={`${key}-hint${errors[key] ? ` ${key}-error` : ""}`}
+              onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
+            />
+            <input
+              type="range"
+              min="0"
+              max={sliderMax}
+              step={sliderStep}
+              // Empty or invalid text parks the slider at 0; values past sliderMax pin it to the end.
+              value={Number(draft[key]) || 0}
+              aria-labelledby={`${key}-label`}
+              aria-describedby={`${key}-hint`}
+              className="mt-2 w-full accent-blue-700"
               onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
             />
             <p id={`${key}-hint`} className="mt-1 text-sm text-neutral-700">
